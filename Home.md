@@ -12,6 +12,7 @@ Welcome to the kernel-make wiki!
 * qemu-system-x86_64 -enable-kvm -vnc :22 -hda centos.qcow2(会提示not a bootable disk)
 * 安装系统盘(centos.qcow2)
 * 下载centos ISO(wget http://mirrors.aliyun.com/centos/7.4.1708/isos/x86_64/http://mirrors.aliyun.com/centos/7.4.1708/isos/x86_64/)
+* sudo /usr/bin/qemu-system-x86_64 -serial mon:stdio -enable-kvm -vnc :22 -drive file=~/ht/centos.qcow2,if=virtio -smp 8 -m 10240  -cdrom CentOS-7-x86_64-Minimal-1611.iso -boot order=dc(指定从cdrom起,写成cd就是先从disk启动)
 * sudo /usr/bin/qemu-system-x86_64 -serial mon:stdio -enable-kvm -vnc :22 -drive file=~/ht/centos.qcow2,if=virtio -smp 8 -m 10240    -kernel ~/ht/linux/arch/x86/boot/bzImage -append "root=
 /dev/vda1 console=ttyS0 ro"启动虚拟机
 
