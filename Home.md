@@ -6,7 +6,7 @@ Welcome to the kernel-make wiki!
 * cd linux
 * make defconfig
 * make menuconfig(打开virtio_pci,virio_blk磁盘驱动选项,virttmpfs,devtmpfs打开)
-* make -j10编译出Kernel: arch/x86/boot/bzImage
+* make -j10编译出Kernel: arch/x86/boot/bzImage(bc commond not found,yum install bc)
 * 起虚拟机:qemu-system-x86_64 -enable-kvm -vnc :22(这样启动没有启动盘)
 * 创建磁盘:qemu-img create -f qcow2 centos.qcow2 100G
 * qemu-system-x86_64 -enable-kvm -vnc :22 -hda centos.qcow2(会提示not a bootable disk)
