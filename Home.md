@@ -16,3 +16,7 @@ Welcome to the kernel-make wiki!
 * sudo /usr/bin/qemu-system-x86_64 -serial mon:stdio -enable-kvm -vnc :22 -drive file=~/ht/centos.qcow2,if=virtio -smp 8 -m 10240    -kernel ~/ht/linux/arch/x86/boot/bzImage -append "root=
 /dev/vda1 console=ttyS0 ro"启动虚拟机
 
+## gdb调试内核方法
+
+* qemu-system-x86_64 -serial mon:stdio -enable-kvm  -drive file=/home/ht/centos.qcow2,if=virtio -smp 8 -m 1024 -kernel /home/ht/linux/arch/x86/boot/bzImage -append "root=/dev/vda1 console=ttyS0 ro nokaslr" -nographic -gdb tcp::25000
+* gdb file vmlinux target remote :25000
